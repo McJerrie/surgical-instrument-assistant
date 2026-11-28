@@ -21,6 +21,13 @@ class InventoryNode(Node):
             10
         )
 
+        self.perception_subscription = self.create_subscription(
+            String,
+            '/instrument_detected',
+            self.check_inventory,
+            10
+        )
+
         self.publisher_ = self.create_publisher(
             String,
             '/instrument_selection',
