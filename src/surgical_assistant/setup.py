@@ -29,6 +29,8 @@ setup(
             'inventory_node = surgical_assistant.inventory_node:main',
             'task_manager_node = surgical_assistant.task_manager_node:main',
             'instrument_perception_node = surgical_assistant.instrument_perception_node:main',
+            'robot_execution_node = surgical_assistant.robot_execution_node:main',
+            'instrument_delivery_client = surgical_assistant.instrument_delivery_client:main',
         ],
     },
 )
