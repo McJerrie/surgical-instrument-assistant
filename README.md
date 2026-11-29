@@ -23,6 +23,27 @@ The prototype consists of the following components:
 5. **Robot Execution Node:** Implements a ROS 2 action server that simulates instrument pickup and delivery.
 6. **Instrument Delivery Client:** Provides a standalone action client for testing the delivery interface.
 
+### ROS 2 Node Architecture
+
+The following diagram illustrates the communication architecture and the interaction between the perception, inventory, task management and robot execution components.
+
+```mermaid
+flowchart TD
+    A["Instrument Request Node"] -->|"/instrument_request"| C["Inventory Node"]
+
+    B["Instrument Perception Node<br/>OpenCV ORB"] -->|"/instrument_detected"| C
+
+    C -->|"/instrument_selection"| D["Task Manager Node"]
+
+    D -->|"/task_status"| E["Task Status Monitoring"]
+
+    D -->|"ROS 2 Action Goal<br/>/deliver_instrument"| F["Robot Execution Node<br/>Action Server"]
+
+    F -->|"Feedback and Result"| D
+
+    G["Standalone Instrument Delivery Client"] -.->|"Test Action Goal"| F
+```
+
 ### Processing workflow
 
 Instrument image → Visual recognition → Inventory verification → Task acceptance/rejection → Action-based delivery simulation → Feedback and result reporting.
@@ -64,6 +85,35 @@ The perception node:
 - Reports `UNKNOWN` when the best matching score is below the configured threshold of 8.
 
 The current implementation uses static test images and periodic image processing. It does not use a trained machine-learning or deep-learning model.
+
+## System Demonstration
+
+### Instrument Recognition
+
+The perception node uses OpenCV ORB feature matching to identify surgical instruments from reference images.
+
+![Forceps recognition using OpenCV](docs/images/perception-forceps.png)
+
+*Figure 1: Successful recognition of a forceps instrument.*
+
+
+### Simulated Instrument Delivery
+
+The ROS 2 task manager sends a delivery goal to the robot execution action server. The server provides execution feedback and reports the final delivery result.
+
+![Simulated instrument delivery](docs/images/delivery-success.png)
+
+*Figure 2: Successful simulated instrument delivery with execution feedback.*
+
+
+### Software Testing
+
+The ROS 2 packages were built successfully, and the automated test suite completed with no failures.
+
+![ROS 2 test results](docs/images/test-results.png)
+
+*Figure 3: Automated test summary showing five tests, zero errors, zero failures and one skipped test.*
+
 
 ## 6. ROS 2 Communication Architecture
 
